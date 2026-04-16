@@ -3,8 +3,11 @@ import { AppThemePreset } from './enums';
 /** HTTP header: skip automatic global loading overlay for this request. */
 export const GLOBAL_LOADING_SKIP_HEADER = 'X-Skip-Global-Loading';
 
-/** URL fragment matched to skip the global loading overlay (Transloco JSON). */
-export const I18N_ASSET_PATH_SNIPPET = '/assets/i18n/';
+/**
+ * Transloco JSON path relative to `<base href>` (no leading slash).
+ * A root-absolute `/assets/...` breaks on GitHub Pages project sites (`/repo/` base).
+ */
+export const I18N_ASSET_PATH_SNIPPET = 'assets/i18n/';
 
 /** PrimeNG ConfirmDialog key — must match p-confirmDialog key in template. */
 export const APP_CONFIRM_DIALOG_KEY = 'app-global-confirm';
