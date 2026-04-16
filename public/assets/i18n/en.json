@@ -1,0 +1,73 @@
+{
+  "app": {
+    "title": "Angular base",
+    "subtitle": "PrimeNG · Transloco · NgRx Signal Store · Tailwind"
+  },
+  "common": {
+    "yes": "Yes",
+    "no": "No",
+    "language": "Language",
+    "loading": "Loading…",
+    "settingsPanel": "Appearance and language"
+  },
+  "theme": {
+    "label": "Appearance",
+    "presetLabel": "UI style",
+    "day": "Light",
+    "night": "Dark",
+    "presets": {
+      "aura": "Aura",
+      "lara": "Lara",
+      "material": "Material"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "lead": "Appearance, UI preset, and interface language.",
+    "open": "Settings",
+    "backHome": "Back to home"
+  },
+  "confirm": {
+    "defaultHeader": "Please confirm",
+    "demoMessage": "This is a sample confirmation. Continue?"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page not found",
+    "message": "The address may be wrong or the page may have been removed.",
+    "goHome": "Back to home"
+  },
+  "home": {
+    "toastSuccess": "Success toast",
+    "toastError": "Error toast (logged)",
+    "openConfirm": "Open confirm dialog",
+    "demoApiOk": "Demo API (success)",
+    "demoApiFail": "Demo API (404)",
+    "apiDemoHint": "HTTP + global loader (interceptor), try/catch in the component.",
+    "counterTitle": "Signal store counter",
+    "increment": "Increment",
+    "decrement": "Decrement",
+    "reset": "Reset",
+    "loadingTestsTitle": "Loading demos (2 s)",
+    "loadingTestsHint": "Page demo uses the full-screen overlay; component demo only covers the card area below.",
+    "testPageLoading": "Test page loading",
+    "testComponentLoading": "Test component loading",
+    "loadingDemoComponentCaption": "This block uses app-section-loading. The spinner appears only over this area."
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "generic": "Please try again later. If the problem persists, contact support.",
+    "http": {
+      "0": "Network error. Check your connection.",
+      "400": "Invalid request.",
+      "401": "You need to sign in again.",
+      "403": "You do not have permission for this action.",
+      "404": "The requested resource was not found.",
+      "408": "The request timed out.",
+      "429": "Too many requests. Please wait and try again.",
+      "500": "Server error. Please try again later.",
+      "502": "Bad gateway. Please try again later.",
+      "503": "Service temporarily unavailable."
+    }
+  }
+}

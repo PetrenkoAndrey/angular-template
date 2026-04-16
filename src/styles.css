@@ -1,0 +1,120 @@
+@import 'tailwindcss';
+
+@custom-variant app-dark (html.app-dark &);
+
+@source './app/**/*.{html,ts}';
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+  }
+}
+
+/* Home page layout — keeps templates readable; utilities still come from Tailwind. */
+@layer components {
+  .home-shell {
+    @apply mx-auto box-border max-w-[960px] px-4 py-6 pb-12;
+  }
+
+  .home-header {
+    @apply mb-8;
+  }
+
+  .home-settings-entry-link {
+    @apply sm:pt-1;
+  }
+
+  .home-title {
+    @apply text-3xl font-semibold tracking-tight text-slate-900 app-dark:text-slate-50;
+  }
+
+  .home-subtitle {
+    @apply mt-1.5 text-sm text-slate-500 app-dark:text-slate-400;
+  }
+
+  .app-settings-panel {
+    @apply flex flex-wrap items-stretch gap-4 gap-x-5 rounded-2xl border border-slate-200 bg-white p-4 px-[1.125rem] shadow-sm app-dark:border-slate-700 app-dark:bg-slate-900 app-dark:shadow-[0_1px_2px_rgb(0_0_0/0.25)];
+  }
+
+  .app-settings-block {
+    @apply flex min-w-0 flex-col gap-2;
+  }
+
+  .app-settings-block--fixed {
+    @apply shrink-0 grow-0;
+  }
+
+  .app-settings-block--grow {
+    @apply min-w-[min(100%,11rem)] flex-1 basis-48;
+  }
+
+  .app-settings-label-row {
+    @apply flex items-center gap-[0.45rem] text-[0.8125rem] font-semibold uppercase tracking-wide text-slate-900 app-dark:text-slate-50;
+  }
+
+  .app-settings-label-icon {
+    @apply text-[0.9rem] text-sky-500;
+  }
+
+  .app-settings-scheme-pill {
+    @apply inline-flex max-[479px]:w-full max-[479px]:justify-center flex-wrap items-center gap-2 gap-x-[0.65rem] rounded-full border border-slate-200 bg-slate-100 px-[0.85rem] py-[0.4rem] app-dark:border-slate-700 app-dark:bg-slate-800;
+  }
+
+  .app-settings-scheme-caption {
+    @apply whitespace-nowrap text-[0.8125rem] font-medium text-slate-500 app-dark:text-slate-400;
+  }
+
+  .app-settings-fluid-selectbutton {
+    @apply w-full [&_.p-selectbutton]:flex [&_.p-selectbutton]:w-full [&_.p-togglebutton]:min-w-0 [&_.p-togglebutton]:flex-1;
+  }
+
+  .settings-shell {
+    @apply mx-auto box-border max-w-[960px] px-4 py-6 pb-12;
+  }
+
+  .settings-header {
+    @apply mb-8 flex flex-col items-stretch gap-4 sm:flex-row sm:items-start sm:justify-between;
+  }
+
+  .settings-title {
+    @apply text-3xl font-semibold tracking-tight text-slate-900 app-dark:text-slate-50;
+  }
+
+  .settings-lead {
+    @apply mt-1.5 max-w-xl text-sm text-slate-500 app-dark:text-slate-400;
+  }
+
+  .settings-back-link {
+    @apply sm:pt-1;
+  }
+
+  .home-grid {
+    @apply grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-5;
+  }
+
+  .home-btn-row {
+    @apply flex flex-wrap items-stretch gap-3 [&>p-button]:min-w-36 [&>p-button]:basis-36 [&>p-button]:grow [&>p-button_.p-button]:box-border [&>p-button_.p-button]:flex [&>p-button_.p-button]:min-h-[2.875rem] [&>p-button_.p-button]:w-full [&>p-button_.p-button]:justify-center;
+  }
+
+  .home-btn-stack {
+    @apply flex flex-col items-stretch gap-3 [&>p-button]:block [&>p-button]:w-full [&>p-button_.p-button]:box-border [&>p-button_.p-button]:flex [&>p-button_.p-button]:min-h-[2.875rem] [&>p-button_.p-button]:w-full [&>p-button_.p-button]:justify-center;
+  }
+
+  .home-card-hint {
+    @apply mb-4 text-sm text-slate-500 app-dark:text-slate-400;
+  }
+
+  .home-counter-value {
+    @apply mb-4 text-3xl font-semibold text-slate-900 app-dark:text-slate-50;
+  }
+
+  .home-loading-caption {
+    @apply mb-3 text-sm text-slate-600 app-dark:text-slate-300;
+  }
+}

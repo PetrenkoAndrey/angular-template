@@ -1,0 +1,65 @@
+<section class="settings-shell">
+  <header class="settings-header">
+    <div class="min-w-0">
+      <h1 class="settings-title">{{ 'settings.title' | transloco }}</h1>
+      <p class="settings-lead">{{ 'settings.lead' | transloco }}</p>
+    </div>
+    <a routerLink="/" class="settings-back-link inline-flex shrink-0 no-underline">
+      <p-button [label]="'settings.backHome' | transloco" severity="secondary" [outlined]="true" icon="pi pi-arrow-left" />
+    </a>
+  </header>
+
+  <div class="app-settings-panel" role="group" [attr.aria-label]="('common.settingsPanel' | transloco)">
+    <div class="app-settings-block app-settings-block--fixed">
+      <div class="app-settings-label-row">
+        <i class="pi pi-moon app-settings-label-icon" aria-hidden="true"></i>
+        <span>{{ 'theme.label' | transloco }}</span>
+      </div>
+      <div class="app-settings-scheme-pill">
+        <span class="app-settings-scheme-caption">{{ 'theme.day' | transloco }}</span>
+        <p-toggleSwitch
+          inputId="app-theme-switch"
+          [ngModel]="appSettingsStore.isDark()"
+          (ngModelChange)="appSettingsStore.setDark($event)"
+        />
+        <span class="app-settings-scheme-caption">{{ 'theme.night' | transloco }}</span>
+      </div>
+    </div>
+
+    <div class="app-settings-block app-settings-block--grow">
+      <div class="app-settings-label-row">
+        <i class="pi pi-palette app-settings-label-icon" aria-hidden="true"></i>
+        <span>{{ 'theme.presetLabel' | transloco }}</span>
+      </div>
+      <p-selectButton
+        inputId="app-theme-preset"
+        class="app-settings-fluid-selectbutton"
+        [options]="themePresetSelectOptions()"
+        [ngModel]="appSettingsStore.themePresetId()"
+        (ngModelChange)="handleThemePresetChange($event)"
+        optionLabel="label"
+        optionValue="value"
+        [allowEmpty]="false"
+        [fluid]="true"
+      />
+    </div>
+
+    <div class="app-settings-block app-settings-block--grow">
+      <div class="app-settings-label-row">
+        <i class="pi pi-globe app-settings-label-icon" aria-hidden="true"></i>
+        <span>{{ 'common.language' | transloco }}</span>
+      </div>
+      <p-selectButton
+        inputId="app-lang-select"
+        class="app-settings-fluid-selectbutton"
+        [options]="appSettingsStore.availableLangs"
+        [ngModel]="appSettingsStore.activeLang()"
+        (ngModelChange)="handleLanguageChange($event)"
+        optionLabel="label"
+        optionValue="id"
+        [allowEmpty]="false"
+        [fluid]="true"
+      />
+    </div>
+  </div>
+</section>

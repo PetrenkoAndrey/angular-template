@@ -1,0 +1,61 @@
+<section class="home-shell">
+  <header class="home-header">
+    <div class="min-w-0 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div class="min-w-0">
+        <h1 class="home-title">{{ 'app.title' | transloco }}</h1>
+        <p class="home-subtitle">{{ 'app.subtitle' | transloco }}</p>
+      </div>
+      <a routerLink="/settings" class="home-settings-entry-link inline-flex shrink-0 no-underline">
+        <p-button [label]="'settings.open' | transloco" icon="pi pi-cog" severity="secondary" [outlined]="true" />
+      </a>
+    </div>
+  </header>
+
+  <div class="home-grid">
+    <p-card [header]="'home.counterTitle' | transloco">
+      <p class="home-counter-value">{{ demoCounterStore.count() }}</p>
+      <div class="home-btn-row">
+        <p-button [label]="'home.decrement' | transloco" severity="secondary" (onClick)="demoCounterStore.decrement()" />
+        <p-button [label]="'home.increment' | transloco" (onClick)="demoCounterStore.increment()" />
+        <p-button [label]="'home.reset' | transloco" severity="secondary" [text]="true" (onClick)="demoCounterStore.reset()" />
+      </div>
+    </p-card>
+
+    <p-card [header]="'app.title' | transloco">
+      <div class="home-btn-stack">
+        <p-button [label]="'home.toastSuccess' | transloco" (onClick)="handleToastSuccessClick()" />
+        <p-button [label]="'home.toastError' | transloco" severity="danger" (onClick)="handleToastErrorClick()" />
+        <p-button [label]="'home.openConfirm' | transloco" severity="help" (onClick)="handleConfirmClick()" />
+      </div>
+    </p-card>
+
+    <p-card [header]="'home.demoApiOk' | transloco">
+      <p class="home-card-hint">{{ 'home.apiDemoHint' | transloco }}</p>
+      <div class="home-btn-stack">
+        <p-button [label]="'home.demoApiOk' | transloco" (onClick)="handleDemoApiOkClick()" />
+        <p-button [label]="'home.demoApiFail' | transloco" severity="danger" (onClick)="handleDemoApiFailClick()" />
+      </div>
+    </p-card>
+
+    <p-card [header]="'home.loadingTestsTitle' | transloco">
+      <p class="home-card-hint">{{ 'home.loadingTestsHint' | transloco }}</p>
+      <div class="home-btn-stack">
+        <p-button
+          [label]="'home.testPageLoading' | transloco"
+          severity="secondary"
+          [disabled]="loadingService.isPageLoading()"
+          (onClick)="handleTestPageLoadingClick()"
+        />
+      </div>
+      <app-section-loading class="mt-5 block" [active]="isComponentLoadingDemo()" [minHeight]="148">
+        <p class="home-loading-caption">{{ 'home.loadingDemoComponentCaption' | transloco }}</p>
+        <p-button
+          [label]="'home.testComponentLoading' | transloco"
+          severity="help"
+          [disabled]="isComponentLoadingDemo()"
+          (onClick)="handleTestComponentLoadingClick()"
+        />
+      </app-section-loading>
+    </p-card>
+  </div>
+</section>

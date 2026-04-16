@@ -1,0 +1,23 @@
+<p-toast position="top-right" />
+<p-confirmDialog
+  [key]="confirmDialogKey"
+  [appendTo]="'body'"
+  [style]="{ width: 'min(32rem, 92vw)' }"
+  [baseZIndex]="11000"
+/>
+@if (loadingService.isPageLoading()) {
+  <div
+    class="pointer-events-auto fixed inset-0 z-[10050] flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-[3px]"
+    role="status"
+    aria-live="polite"
+    [attr.aria-busy]="true"
+    [attr.aria-label]="httpLoadingAriaLabel()"
+  >
+    <span
+      class="flex items-center justify-center [&_p-progressspinner]:bg-transparent [&_p-progressspinner]:shadow-none"
+      aria-hidden="true"
+    >
+      <p-progressSpinner strokeWidth="4" [style]="{ width: '3.5rem', height: '3.5rem' }" />
+    </span>
+  </div>
+}
